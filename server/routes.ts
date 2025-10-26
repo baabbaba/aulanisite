@@ -64,16 +64,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       store: sessionStore,
       secret: process.env.SESSION_SECRET || "roblox-staff-portal-secret-key",
       resave: false,
-      saveUninitialized: false,
-      rolling: true, // Reset expiration on every response
+      saveUninitialized: true, // Changed to true to ensure session is created
+      rolling: true,
+      proxy: true, // Trust the proxy (Replit uses a proxy)
       cookie: {
-        maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
+        maxAge: 30 * 24 * 60 * 60 * 1000,
         httpOnly: true,
         secure: false,
         sameSite: "lax",
         path: "/",
       },
-      name: "sessionId",
+      name: "connect.sid", // Use default session name
     })
   );
 
