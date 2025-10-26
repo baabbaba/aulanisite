@@ -47,20 +47,29 @@ async function requireBoardPlus(req: Request, res: Response, next: NextFunction)
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Session configuration
+  const sessionStore = new PgSession({
+    pool,
+    tableName: "session",
+    createTableIfMissing: true,
+    errorLog: console.error.bind(console),
+  });
+
+  // Handle session store errors gracefully
+  sessionStore.on('error', (error) => {
+    console.error('Session store error:', error);
+  });
+
   app.use(
     session({
-      store: new PgSession({
-        pool,
-        tableName: "session",
-        createTableIfMissing: true,
-      }),
+      store: sessionStore,
       secret: process.env.SESSION_SECRET || "roblox-staff-portal-secret-key",
       resave: false,
       saveUninitialized: false,
+      rolling: true, // Reset expiration on every response
       cookie: {
         maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
         httpOnly: true,
-        secure: false, // Set to false for development to ensure cookies work
+        secure: false,
         sameSite: "lax",
         path: "/",
       },
