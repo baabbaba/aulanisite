@@ -143,14 +143,18 @@ export async function verifyUserRank(userId: number): Promise<{ valid: boolean; 
   }
 }
 
-// Map rank IDs to standardized rank names
+// Map rank IDs to standardized rank names based on Aulani Springs structure
 export function mapRankIdToName(rankId: number): string {
-  // This mapping should be adjusted based on your actual group structure
-  if (rankId >= 250) return "Executive Board";
-  if (rankId >= 200) return "Board of Directors";
-  if (rankId >= 150) return "Director";
-  if (rankId >= 100) return "Senior Manager";
-  if (rankId >= 50) return "Manager";
-  if (rankId >= 5) return "Supervisor";
+  if (rankId >= 255) return "Proprietor";
+  if (rankId >= 254) return "Chairman";
+  if (rankId >= 253) return "Board of Directors / Executive Director";
+  if (rankId >= 252) return "Chief Staff Officer";
+  if (rankId >= 240) return "Marketing Department";
+  if (rankId >= 235) return "Chief Administrative Officer";
+  if (rankId >= 225) return "Public Relations Officer";
+  if (rankId >= 222) return "Senior Management";
+  if (rankId >= 220) return "General Manager";
+  if (rankId >= 205) return "Assistant Manager";
+  if (rankId >= 200) return "Supervisor";
   return "Staff";
 }
