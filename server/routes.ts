@@ -82,6 +82,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Roblox user not found" });
       }
 
+      // Verify group membership and rank before generating code
+      const rankInfo = await roblox.verifyUserRank(robloxUser.id);
+      
+      if (!rankInfo.valid) {
+        return res.status(403).json({ 
+          message: "You are not eligible to access this portal. You must be Supervisor+ rank in group 10260222." 
+        });
+      }
+
       // Generate random 8-character code
       const code = randomBytes(4).toString("hex").toUpperCase();
       const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
@@ -177,8 +186,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(500).json({ message: "Failed to create user session" });
       }
 
-      // Create session
+      // Create session and save it before responding
       req.session.userId = user.id;
+      
+      await new Promise<void>((resolve, reject) => {
+        req.session.save((err) => {
+          if (err) reject(err);
+          else resolve();
+        });
+      });
       
       res.json({ success: true, user });
     } catch (error) {

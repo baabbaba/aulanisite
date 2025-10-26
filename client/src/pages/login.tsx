@@ -49,17 +49,18 @@ export default function Login() {
       const res = await apiRequest("POST", "/api/auth/verify", { username });
       return await res.json();
     },
-    onSuccess: () => {
-      // Invalidate the user query to refetch authentication status
-      queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+    onSuccess: async () => {
       toast({
         title: "Verification successful",
         description: "Welcome to the staff portal!",
       });
-      // Small delay to allow session to be established
-      setTimeout(() => {
-        setLocation("/dashboard");
-      }, 100);
+      // Wait for session to be established
+      await new Promise(resolve => setTimeout(resolve, 300));
+      // Invalidate and refetch the user query
+      await queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+      await queryClient.refetchQueries({ queryKey: ["/api/auth/me"] });
+      // Navigate to dashboard
+      setLocation("/dashboard");
     },
     onError: (error: any) => {
       toast({

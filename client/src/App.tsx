@@ -18,7 +18,8 @@ import type { User } from "@shared/schema";
 function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
   const { data: user, isLoading, error } = useQuery<User>({
     queryKey: ["/api/auth/me"],
-    retry: false,
+    retry: 1,
+    retryDelay: 500,
     refetchOnMount: true,
   });
 
