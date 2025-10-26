@@ -4,8 +4,8 @@ const ROBLOX_API_BASE = "https://users.roblox.com/v1";
 const ROBLOX_GROUPS_API = "https://groups.roblox.com/v1";
 const GROUP_ID = 10260222;
 
-// Minimum rank ID for Supervisor+ (this will need to be adjusted based on actual group ranks)
-const SUPERVISOR_MIN_RANK = 5;
+// Minimum rank ID for Supervisor+ (rank 200 and above in Aulani Springs)
+const SUPERVISOR_MIN_RANK = 200;
 
 export interface RobloxUserInfo {
   id: number;
