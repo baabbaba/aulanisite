@@ -1,0 +1,165 @@
+Roblox Staff Portal Web App – Full Description
+Overview
+
+Create a web-based staff portal for Roblox group 10260222 where only verified staff members of Supervisor+ rank (and above) can log in. Users can submit department transfer requests or LOA (Leave of Absence) requests. Supervisors, Board of Directors+, and other authorized roles can review, approve, or reject these requests. The system must prevent account impersonation and ensure only verified Roblox staff access the portal. The web app should have a modern, slightly “cool” design, dark theme, rounded elements, hover animations, responsive layout, and a notification menu.
+
+Login / Verification
+
+Users input their Roblox username.
+
+The system generates a unique verification code.
+
+Users must add this code to their Roblox “About Me” section.
+
+The backend checks Roblox to confirm:
+
+The code exists in the About Me section of the user’s profile.
+
+The user is Supervisor+ in the group (10260222).
+
+Only verified users can access the portal.
+
+Verification codes expire after a limited time to prevent sharing.
+
+Departments and Sub-Departments
+
+Users belong to one of the main departments:
+
+HR
+
+Staff Management
+
+Internal Affairs
+
+Professional Development
+
+PR
+
+Engagement and Marketing
+
+Socials
+
+Affiliates
+
+Staff can request transfers between sub-departments or main departments.
+
+Board of Directors+ can approve or reject any request, regardless of department or sub-department.
+
+Dashboard
+
+Sidebar:
+
+Dashboard (home)
+
+Request Transfer
+
+Request LOA
+
+Request History
+
+Admin Panel (for Supervisors+)
+
+Topbar:
+
+Welcome message: “Welcome, [Username]”
+
+Logout button
+
+Main Section:
+
+Quick action buttons for Transfer and LOA requests
+
+Recent Requests table showing last requests and status
+
+Notification Menu:
+
+Pinned at the bottom of the screen
+
+Shows updates like “Your LOA was approved” or “Transfer request pending”
+
+Clickable notifications to view details
+
+Design:
+
+Dark gray background with soft green and blue accents
+
+Rounded buttons and cards
+
+Hover animations and fade-in effects
+
+Responsive for desktop and tablet
+
+Requests
+Department/Sub-Department Transfer
+
+Form includes:
+
+Current Department & Sub-Department
+
+Requested Department & Sub-Department
+
+Optional Reason
+
+Status: Pending / Approved / Rejected
+
+LOA (Leave of Absence)
+
+Form includes:
+
+Start Date
+
+End Date
+
+Reason
+
+Status: Pending / Approved / Rejected
+
+Admin / Approval Panel
+
+Supervisors+ and Board of Directors+ can view all pending requests.
+
+Approve or Reject requests.
+
+Optional filters by type, user, department, sub-department, or status.
+
+Board of Directors+ can approve/reject any request, regardless of department or sub-department.
+
+Security & Anti-Impersonation
+
+Verification code ensures only the real Roblox account owner can log in.
+
+Code expires after a limited time.
+
+Backend checks group rank each login.
+
+Only verified Roblox staff can see the dashboard, requests, and notifications.
+
+Design / UI Guidelines
+
+Theme: Dark gray with soft green and blue accents
+
+Buttons: Rounded with hover effects
+
+Cards: Shadow effect for tables, requests, and notifications
+
+Animations: Fade-in for requests, slide-in sidebar, pop-up notifications
+
+Icons: Roblox-themed or general icons
+
+Responsive layout for desktop and tablet
+
+Notification menu pinned at the bottom
+
+Expected Deliverables
+
+Web app with login via unique About Me verification
+
+Dashboard with Department & Sub-Department Transfer and LOA requests
+
+Notification menu
+
+Admin panel for supervisors and Board of Directors+
+
+Secure system preventing account impersonation
+
+Cool, modern, dark theme design
