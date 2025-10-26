@@ -57,10 +57,20 @@ export async function getGroupMembershipForUser(userId: number): Promise<GroupMe
   try {
     const response = await axios.get(`${ROBLOX_GROUPS_API}/users/${userId}/groups/roles`);
     
+    console.log(`Fetching groups for user ${userId}...`);
+    
     if (response.data?.data) {
+      console.log(`User ${userId} is in ${response.data.data.length} groups`);
+      
+      // Log all groups the user is in for debugging
+      response.data.data.forEach((group: any) => {
+        console.log(`- Group ${group.group.id}: ${group.group.name}, Rank: ${group.role.rank} (${group.role.name})`);
+      });
+      
       const membership = response.data.data.find((group: any) => group.group.id === GROUP_ID);
       
       if (membership) {
+        console.log(`Found membership in group ${GROUP_ID}`);
         return {
           groupId: membership.group.id,
           rank: {
@@ -68,6 +78,8 @@ export async function getGroupMembershipForUser(userId: number): Promise<GroupMe
             name: membership.role.name,
           },
         };
+      } else {
+        console.log(`User ${userId} is NOT in group ${GROUP_ID}`);
       }
     }
     return null;
@@ -97,12 +109,28 @@ export async function verifyUserRank(userId: number): Promise<{ valid: boolean; 
     const membership = await getGroupMembershipForUser(userId);
     
     if (!membership) {
+      console.log(`User ${userId} is not in group ${GROUP_ID}`);
       return { valid: false };
     }
 
-    // Check if user has Supervisor+ rank (rank ID >= 5 typically)
-    // The exact rank mappings should be adjusted based on your group structure
+    console.log(`User ${userId} group membership:`, {
+      groupId: membership.groupId,
+      rank: membership.rank.name,
+      rankId: membership.rank.id
+    });
+
+    // Verify the group ID matches
+    if (membership.groupId !== GROUP_ID) {
+      console.log(`User ${userId} is in different group: ${membership.groupId}`);
+      return { valid: false };
+    }
+
+    // Check if user has Supervisor+ rank (rank ID >= 5)
     const isSupervisorPlus = membership.rank.id >= SUPERVISOR_MIN_RANK;
+    
+    if (!isSupervisorPlus) {
+      console.log(`User ${userId} rank ${membership.rank.id} is below minimum ${SUPERVISOR_MIN_RANK}`);
+    }
     
     return {
       valid: isSupervisorPlus,
